@@ -33,7 +33,8 @@ export default function AdminMarketplacePage() {
   const toggleProp = (id: string, name: string) => {
     setFeaturedProps((prev) => {
       const next = new Set(prev);
-      next.has(id) ? next.delete(id) : next.add(id);
+      if (next.has(id)) next.delete(id);
+      else next.add(id);
       toast.success(next.has(id) ? `${name} featured on homepage` : `${name} removed from featured`);
       return next;
     });
@@ -42,7 +43,8 @@ export default function AdminMarketplacePage() {
   const toggleCity = (id: string, name: string) => {
     setFeaturedCities((prev) => {
       const next = new Set(prev);
-      next.has(id) ? next.delete(id) : next.add(id);
+      if (next.has(id)) next.delete(id);
+      else next.add(id);
       toast.success(next.has(id) ? `${name} marked trending` : `${name} removed from trending`);
       return next;
     });

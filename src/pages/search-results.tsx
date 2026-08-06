@@ -6,6 +6,7 @@ import { FilterSidebar, DEFAULT_FILTERS, type Filters } from "@/components/searc
 import { ResultsMap } from "@/components/search/results-map";
 import { PropertyCard } from "@/components/property/property-card";
 import { EmptyState } from "@/components/common/empty-state";
+import { Seo } from "@/components/common/seo";
 import { Button } from "@/components/ui/button";
 import { Skeleton } from "@/components/ui/skeleton";
 import {
@@ -84,6 +85,11 @@ export default function SearchResultsPage() {
 
   return (
     <div>
+      <Seo
+        title="Search Stays"
+        description="Search hotels, resorts, villas and homestays across India by destination, dates and guests — filter by price, amenities and property type."
+        path="/search"
+      />
       <div className="sticky top-18 z-30 bg-background/95 backdrop-blur-md border-b border-border py-4">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <SearchBar variant="compact" initial={search} />
@@ -193,7 +199,7 @@ export default function SearchResultsPage() {
 
                 {totalPages > 1 && (
                   <div className="flex items-center justify-center gap-2 mt-10">
-                    <Button variant="outline" size="icon-sm" disabled={page === 1} onClick={() => setPage((p) => p - 1)}>
+                    <Button variant="outline" size="icon-sm" disabled={page === 1} onClick={() => setPage((p) => p - 1)} aria-label="Previous page">
                       <ChevronLeft className="size-4" />
                     </Button>
                     {Array.from({ length: totalPages }).map((_, i) => (
@@ -202,11 +208,13 @@ export default function SearchResultsPage() {
                         variant={page === i + 1 ? "default" : "outline"}
                         size="icon-sm"
                         onClick={() => setPage(i + 1)}
+                        aria-label={`Page ${i + 1}`}
+                        aria-current={page === i + 1 ? "page" : undefined}
                       >
                         {i + 1}
                       </Button>
                     ))}
-                    <Button variant="outline" size="icon-sm" disabled={page === totalPages} onClick={() => setPage((p) => p + 1)}>
+                    <Button variant="outline" size="icon-sm" disabled={page === totalPages} onClick={() => setPage((p) => p + 1)} aria-label="Next page">
                       <ChevronRight className="size-4" />
                     </Button>
                   </div>

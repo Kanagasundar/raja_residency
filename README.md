@@ -4,9 +4,11 @@ A presentation-ready, high-fidelity prototype for a premium India-first accommod
 
 This is a **client-approval prototype**: fully clickable, built on realistic mock data, with no backend. Every screen, flow, and dashboard is real UI you can navigate — nothing is a static image.
 
+**Status: Release Candidate 1 (RC1).** Feature development is complete across all five phases. See [`CHANGELOG.md`](CHANGELOG.md) for a full history and [`PRESENTATION_GUIDE.md`](PRESENTATION_GUIDE.md) for how to demo it.
+
 ## Project overview
 
-Raja Residency is being built in phases, each one a complete, navigable product surface:
+Raja Residency was built in five phases, each a complete, navigable product surface, followed by a product-wide QA pass:
 
 | Phase | Status | Scope |
 |---|---|---|
@@ -15,7 +17,7 @@ Raja Residency is being built in phases, each one a complete, navigable product 
 | 3 — Employee Portal | ✅ Complete | Front-desk dashboard, check-in/check-out, room status, housekeeping, guest requests, maintenance, lost & found, shift handover, inventory |
 | 4 — Super Admin Portal | ✅ Complete | Platform-wide dashboard, property approvals, property/owner/employee management, bookings, payments, marketplace promotion, CMS, SEO, user management, support, analytics, audit logs, system settings |
 | 5 — Marketplace Expansion & Presentation Tooling | ✅ Complete | Partner onboarding, multi-property owner support, 14 marketplace collections, property comparison, smart search, Raja Rewards loyalty, referrals, gift cards, travel content, floating Demo Mode / Presentation Mode, prototype-completeness states |
-| Next — Product-wide QA | ⬜ Planned | One comprehensive UI/UX/functional/responsive/accessibility/performance/SEO/code-review/deployment pass across all phases |
+| RC1 — Product-Wide QA | ✅ Complete | UI/UX/functional/responsive/accessibility/performance/SEO/code-quality/deployment review across all phases — see `CHANGELOG.md` |
 
 ## Features
 
@@ -112,9 +114,12 @@ src/
 
 ## Future roadmap
 
-- One comprehensive product-wide QA pass (UI/UX/functional/responsive/accessibility/performance/SEO/code review/deployment validation/final polish) across all five phases — next up
-- Real backend integration (currently 100% mock data)
-- Code-splitting / lazy-loading routes to reduce initial bundle size (currently a single ~1.5MB JS bundle — fine for prototype review, worth addressing before a real production launch)
+- Real backend integration (auth, persistence, payments, uploads, transactional email — currently 100% mock data)
+- Server-rendered or statically-generated property pages for full search-engine indexing
+- Automated test coverage (unit + end-to-end) ahead of a real production launch
+- Further bundle-size reduction (routes are now code-split; the Recharts-heavy chunk is the largest remaining opportunity)
+
+See [`CHANGELOG.md`](CHANGELOG.md) for what shipped in each phase and the RC1 QA pass.
 
 ## Screenshots
 

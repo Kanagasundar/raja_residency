@@ -10,6 +10,7 @@ import { Card, CardContent } from "@/components/ui/card";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { formatINR } from "@/lib/format";
 import { cn } from "@/lib/utils";
+import { Seo } from "@/components/common/seo";
 
 const AMOUNTS = [1000, 2500, 5000, 10000];
 
@@ -19,6 +20,11 @@ export default function GiftCardsPage() {
 
   return (
     <div className="mx-auto max-w-5xl px-4 sm:px-6 lg:px-8 py-12">
+      <Seo
+        title="Gift Cards"
+        description="Buy a Raja Residency gift card — usable on any hotel, resort, villa or homestay across India, never expires."
+        path="/gift-cards"
+      />
       <Badge variant="soft" className="mb-3"><Gift className="size-3" /> Gift cards</Badge>
       <h1 className="font-display text-3xl sm:text-4xl font-semibold">Give the gift of travel</h1>
       <p className="text-muted-foreground mt-3 max-w-lg">
@@ -54,12 +60,12 @@ export default function GiftCardsPage() {
                   </div>
                 </div>
                 <div className="grid sm:grid-cols-2 gap-4">
-                  <div className="space-y-1.5"><Label>Recipient name</Label><Input placeholder="e.g. Priya Nair" /></div>
-                  <div className="space-y-1.5"><Label>Recipient email</Label><Input type="email" placeholder="priya@example.com" /></div>
+                  <div className="space-y-1.5"><Label htmlFor="recipientName">Recipient name</Label><Input id="recipientName" placeholder="e.g. Priya Nair" /></div>
+                  <div className="space-y-1.5"><Label htmlFor="recipientEmail">Recipient email</Label><Input id="recipientEmail" type="email" placeholder="priya@example.com" /></div>
                 </div>
                 <div className="space-y-1.5">
-                  <Label>Personal message (optional)</Label>
-                  <Textarea rows={3} placeholder="Happy travels! Hope you find somewhere amazing to stay..." />
+                  <Label htmlFor="giftMessage">Personal message (optional)</Label>
+                  <Textarea id="giftMessage" rows={3} placeholder="Happy travels! Hope you find somewhere amazing to stay..." />
                 </div>
               </CardContent>
             </Card>
@@ -85,8 +91,8 @@ export default function GiftCardsPage() {
             <CardContent className="px-6 space-y-4">
               <div className="flex items-center justify-center size-12 rounded-xl bg-primary/10 text-primary"><Wallet className="size-6" /></div>
               <div>
-                <Label>Gift card code</Label>
-                <Input value={redeemCode} onChange={(e) => setRedeemCode(e.target.value)} placeholder="RRGC-XXXX-XXXX" className="mt-1.5" />
+                <Label htmlFor="redeemCode">Gift card code</Label>
+                <Input id="redeemCode" value={redeemCode} onChange={(e) => setRedeemCode(e.target.value)} placeholder="RRGC-XXXX-XXXX" className="mt-1.5" />
               </div>
               <Button
                 className="w-full"

@@ -89,9 +89,9 @@ export function BookingPanel({ property, selectedRoom }: { property: Property; s
             <div className="text-sm font-medium">{guests} guest{guests > 1 ? "s" : ""}</div>
           </div>
           <div className="flex items-center gap-2">
-            <Button variant="outline" size="icon-sm" className="rounded-full" onClick={() => setGuests((g) => Math.max(1, g - 1))}>−</Button>
+            <Button variant="outline" size="icon-sm" className="rounded-full" onClick={() => setGuests((g) => Math.max(1, g - 1))} aria-label="Decrease guests">−</Button>
             <span className="w-4 text-center text-sm">{guests}</span>
-            <Button variant="outline" size="icon-sm" className="rounded-full" onClick={() => setGuests((g) => Math.min(room.maxGuests, g + 1))}>+</Button>
+            <Button variant="outline" size="icon-sm" className="rounded-full" onClick={() => setGuests((g) => Math.min(room.maxGuests, g + 1))} aria-label="Increase guests">+</Button>
           </div>
         </div>
       </div>

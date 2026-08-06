@@ -3,6 +3,7 @@ import { Compass, CalendarDays, PartyPopper, Sun, Utensils, Clock } from "lucide
 import { Badge } from "@/components/ui/badge";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { thumbImage } from "@/data/images";
+import { Seo } from "@/components/common/seo";
 
 const DESTINATION_GUIDES = [
   { title: "Udaipur in 3 days: palaces, lakes and sunset boat rides", city: "Udaipur", image: thumbImage(32), readTime: "7 min" },
@@ -39,6 +40,11 @@ const LOCAL_EXPERIENCES = [
 export default function GuidesPage() {
   return (
     <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 py-12">
+      <Seo
+        title="Travel Guides"
+        description="Destination guides, weekend trips, festival travel and seasonal picks to help you plan your next trip across India."
+        path="/guides"
+      />
       <Badge variant="soft" className="mb-3"><Compass className="size-3" /> Travel guides</Badge>
       <h1 className="font-display text-3xl sm:text-4xl font-semibold">Plan your trip like a local</h1>
       <p className="text-muted-foreground mt-3 max-w-lg">Destination guides, weekend getaways, festival calendars and seasonal picks.</p>

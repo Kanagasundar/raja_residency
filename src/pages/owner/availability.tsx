@@ -50,7 +50,8 @@ export default function OwnerAvailabilityPage() {
     }
     setBlocked((prev) => {
       const next = new Set(prev);
-      next.has(key) ? next.delete(key) : next.add(key);
+      if (next.has(key)) next.delete(key);
+      else next.add(key);
       return next;
     });
   };
@@ -68,9 +69,9 @@ export default function OwnerAvailabilityPage() {
         </Select>
 
         <div className="flex items-center gap-2">
-          <Button variant="outline" size="icon-sm" onClick={() => setMonth((m) => addMonths(m, -1))}><ChevronLeft className="size-4" /></Button>
+          <Button variant="outline" size="icon-sm" onClick={() => setMonth((m) => addMonths(m, -1))} aria-label="Previous month"><ChevronLeft className="size-4" /></Button>
           <span className="text-sm font-semibold font-display w-32 text-center">{format(month, "MMMM yyyy")}</span>
-          <Button variant="outline" size="icon-sm" onClick={() => setMonth((m) => addMonths(m, 1))}><ChevronRight className="size-4" /></Button>
+          <Button variant="outline" size="icon-sm" onClick={() => setMonth((m) => addMonths(m, 1))} aria-label="Next month"><ChevronRight className="size-4" /></Button>
         </div>
       </div>
 

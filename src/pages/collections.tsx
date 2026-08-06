@@ -18,6 +18,7 @@ import {
   MapPin,
 } from "lucide-react";
 import { PropertyShelf } from "@/components/marketplace/property-shelf";
+import { Seo } from "@/components/common/seo";
 import { CityCard } from "@/components/home/city-card";
 import { Badge } from "@/components/ui/badge";
 import { PROPERTIES } from "@/data/properties";
@@ -60,6 +61,11 @@ export default function CollectionsPage() {
 
   return (
     <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 py-10 space-y-14">
+      <Seo
+        title="Explore Collections"
+        description="Browse curated collections of India's best stays — luxury, budget, family, business, beach, hills, heritage and more."
+        path="/collections"
+      />
       <div className="max-w-2xl">
         <Badge variant="soft" className="mb-3"><Compass className="size-3" /> Marketplace</Badge>
         <h1 className="font-display text-3xl sm:text-4xl font-semibold">Explore every kind of stay</h1>

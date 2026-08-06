@@ -1,5 +1,6 @@
 import { Link } from "react-router-dom";
 import { thumbImage, cityImage } from "@/data/images";
+import { Seo } from "@/components/common/seo";
 
 const POSTS = [
   { title: "7 heritage havelis in Rajasthan worth the detour", excerpt: "From Udaipur's lakeside palaces to Jodhpur's blue-city havelis, these stays turn a night's rest into the trip's highlight.", tag: "Heritage", image: cityImage("jaipur"), readTime: "6 min read" },
@@ -13,6 +14,11 @@ const POSTS = [
 export default function BlogPage() {
   return (
     <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 py-12">
+      <Seo
+        title="Blog"
+        description="Travel notes, destination guides and stories from the Raja Residency editorial team."
+        path="/blog"
+      />
       <h1 className="font-display text-3xl sm:text-4xl font-semibold">Stories from the road</h1>
       <p className="text-muted-foreground mt-2 max-w-lg">
         Travel notes, destination guides and the occasional deep-dive from the Raja Residency editorial team.

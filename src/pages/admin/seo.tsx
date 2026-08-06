@@ -1,6 +1,6 @@
 import * as React from "react";
 import { toast } from "sonner";
-import { Search as SearchIcon, Globe, FileCode2, GitBranch, Braces } from "lucide-react";
+import { Globe, FileCode2, GitBranch, Braces } from "lucide-react";
 import { AdminPage } from "@/components/admin/admin-page";
 import { Card, CardContent, CardHeader, CardTitle, CardDescription } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";

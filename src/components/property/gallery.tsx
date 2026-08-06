@@ -26,6 +26,7 @@ export function PropertyGallery({ images, name }: { images: string[]; name: stri
               key={i}
               className={cn("relative group hidden sm:block", i === 3 && "relative")}
               onClick={() => openAt(i + 1)}
+              aria-label={`View photo ${i + 2} of ${name}`}
             >
               <img src={img} alt="" className="size-full object-cover" />
               <div className="absolute inset-0 bg-black/0 group-hover:bg-black/10 transition-colors" />
@@ -49,22 +50,25 @@ export function PropertyGallery({ images, name }: { images: string[]; name: stri
         >
           <DialogTitle className="sr-only">{name} photos</DialogTitle>
           <div className="relative h-[80vh] flex items-center justify-center bg-black">
-            <img src={images[index]} alt="" className="max-h-full max-w-full object-contain" />
+            <img src={images[index]} alt={`${name} photo ${index + 1} of ${images.length}`} className="max-h-full max-w-full object-contain" />
             <button
               onClick={() => setOpen(false)}
               className="absolute top-4 right-4 text-white/80 hover:text-white rounded-full bg-white/10 p-2"
+              aria-label="Close gallery"
             >
               <X className="size-5" />
             </button>
             <button
               onClick={() => setIndex((i) => (i - 1 + images.length) % images.length)}
               className="absolute left-4 top-1/2 -translate-y-1/2 text-white/80 hover:text-white rounded-full bg-white/10 p-2.5"
+              aria-label="Previous photo"
             >
               <ChevronLeft className="size-5" />
             </button>
             <button
               onClick={() => setIndex((i) => (i + 1) % images.length)}
               className="absolute right-4 top-1/2 -translate-y-1/2 text-white/80 hover:text-white rounded-full bg-white/10 p-2.5"
+              aria-label="Next photo"
             >
               <ChevronRight className="size-5" />
             </button>

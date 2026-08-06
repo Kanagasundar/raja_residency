@@ -4,6 +4,7 @@ import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
 import { Separator } from "@/components/ui/separator";
+import { Seo } from "@/components/common/seo";
 import { cn } from "@/lib/utils";
 
 const TIERS = [
@@ -26,6 +27,11 @@ export default function RewardsPage() {
 
   return (
     <div>
+      <Seo
+        title="Raja Rewards — Loyalty Program"
+        description="Earn points on every stay and redeem them for free nights, upgrades and member-only rates with Raja Rewards."
+        path="/rewards"
+      />
       <div className="bg-gradient-to-br from-primary to-primary/80 text-primary-foreground">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 py-16">
           <Badge variant="accent" className="mb-4"><Sparkles className="size-3" /> Raja Rewards</Badge>

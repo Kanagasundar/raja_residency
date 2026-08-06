@@ -5,12 +5,18 @@ import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Textarea } from "@/components/ui/textarea";
+import { Seo } from "@/components/common/seo";
 
 export default function ContactPage() {
   const [sent, setSent] = React.useState(false);
 
   return (
     <div className="mx-auto max-w-5xl px-4 sm:px-6 lg:px-8 py-12">
+      <Seo
+        title="Contact Us"
+        description="Get in touch with Raja Residency for booking questions, partnership enquiries or general support."
+        path="/contact"
+      />
       <h1 className="font-display text-3xl sm:text-4xl font-semibold">Get in touch</h1>
       <p className="text-muted-foreground mt-2 max-w-lg">
         Questions about a booking, partnership enquiries, or just want to say hello — we'd love to hear from you.

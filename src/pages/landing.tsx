@@ -15,6 +15,7 @@ import {
   Quote,
 } from "lucide-react";
 import { SearchBar } from "@/components/search/search-bar";
+import { Seo } from "@/components/common/seo";
 import { CityCard } from "@/components/home/city-card";
 import { PropertyCard } from "@/components/property/property-card";
 import { Button } from "@/components/ui/button";
@@ -69,6 +70,11 @@ export default function LandingPage() {
 
   return (
     <div>
+      <Seo
+        title="Premium Stays Across India"
+        description="Discover hotels, resorts, villas, homestays and heritage properties across India — handpicked, verified, and booked effortlessly."
+        path="/"
+      />
       {/* Hero — pulled up beneath the sticky transparent header so the header truly overlays the image */}
       <section className="relative -mt-18 min-h-[640px] flex items-end sm:items-center pb-28 sm:pb-0">
         <div className="absolute inset-0">

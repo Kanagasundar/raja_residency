@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+  <url><loc>https://www.rajaresidency.in/</loc><priority>1.0</priority></url>
+  <url><loc>https://www.rajaresidency.in/search</loc><priority>0.9</priority></url>
+  <url><loc>https://www.rajaresidency.in/collections</loc><priority>0.9</priority></url>
+  <url><loc>https://www.rajaresidency.in/offers</loc><priority>0.7</priority></url>
+  <url><loc>https://www.rajaresidency.in/guides</loc><priority>0.7</priority></url>
+  <url><loc>https://www.rajaresidency.in/rewards</loc><priority>0.6</priority></url>
+  <url><loc>https://www.rajaresidency.in/referrals</loc><priority>0.6</priority></url>
+  <url><loc>https://www.rajaresidency.in/gift-cards</loc><priority>0.6</priority></url>
+  <url><loc>https://www.rajaresidency.in/become-a-partner</loc><priority>0.7</priority></url>
+  <url><loc>https://www.rajaresidency.in/about</loc><priority>0.5</priority></url>
+  <url><loc>https://www.rajaresidency.in/blog</loc><priority>0.5</priority></url>
+  <url><loc>https://www.rajaresidency.in/contact</loc><priority>0.4</priority></url>
+  <url><loc>https://www.rajaresidency.in/support</loc><priority>0.4</priority></url>
+  <url><loc>https://www.rajaresidency.in/terms</loc><priority>0.2</priority></url>
+  <url><loc>https://www.rajaresidency.in/privacy</loc><priority>0.2</priority></url>
+  <!-- /property/:slug pages are generated dynamically per listing and would be appended here by a build-time or server-side sitemap generator once a real backend exists -->
+</urlset>

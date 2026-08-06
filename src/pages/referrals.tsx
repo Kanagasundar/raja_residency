@@ -7,6 +7,7 @@ import { Input } from "@/components/ui/input";
 import { Card, CardContent, CardHeader, CardTitle, CardDescription } from "@/components/ui/card";
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/table";
 import { formatINR } from "@/lib/format";
+import { Seo } from "@/components/common/seo";
 
 const REFERRAL_CODE = "ANANYA500";
 
@@ -27,6 +28,11 @@ export default function ReferralsPage() {
 
   return (
     <div className="mx-auto max-w-5xl px-4 sm:px-6 lg:px-8 py-12">
+      <Seo
+        title="Refer a Friend"
+        description="Invite friends to Raja Residency — they get ₹500 off their first booking, and you earn ₹500 in travel credit."
+        path="/referrals"
+      />
       <Badge variant="soft" className="mb-3"><Gift className="size-3" /> Invite friends</Badge>
       <h1 className="font-display text-3xl sm:text-4xl font-semibold">Give ₹500, get ₹500</h1>
       <p className="text-muted-foreground mt-3 max-w-lg">
@@ -39,8 +45,8 @@ export default function ReferralsPage() {
           <div className="flex-1 w-full">
             <div className="text-xs text-muted-foreground mb-1.5">Your referral code</div>
             <div className="flex items-center gap-2">
-              <Input value={REFERRAL_CODE} readOnly className="font-mono font-semibold text-base" />
-              <Button variant="outline" size="icon" onClick={copyCode}><Copy className="size-4" /></Button>
+              <Input value={REFERRAL_CODE} readOnly aria-label="Your referral code" className="font-mono font-semibold text-base" />
+              <Button variant="outline" size="icon" onClick={copyCode} aria-label="Copy referral code"><Copy className="size-4" /></Button>
             </div>
           </div>
           <Button size="lg" className="w-full sm:w-auto" onClick={() => toast.success("Share sheet would open here")}>

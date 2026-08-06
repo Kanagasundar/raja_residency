@@ -26,7 +26,7 @@ export function AdminTopbar({ title, description }: { title: string; description
       <div className="flex items-center justify-between gap-4 px-4 sm:px-6 lg:px-8 h-16">
         <div className="flex items-center gap-3 min-w-0">
           <Sheet open={mobileNavOpen} onOpenChange={setMobileNavOpen}>
-            <Button variant="ghost" size="icon" className="lg:hidden shrink-0" onClick={() => setMobileNavOpen(true)}>
+            <Button variant="ghost" size="icon" className="lg:hidden shrink-0" onClick={() => setMobileNavOpen(true)} aria-label="Open menu">
               <Menu className="size-5" />
             </Button>
             <SheetContent side="left" className="p-0 w-72">
@@ -42,7 +42,7 @@ export function AdminTopbar({ title, description }: { title: string; description
 
         <div className="flex items-center gap-2 shrink-0">
           <Button variant="ghost" size="icon" className="relative" asChild>
-            <Link to="/admin/approvals">
+            <Link to="/admin/approvals" aria-label={pending > 0 ? `Pending approvals, ${pending}` : "Approvals"}>
               <Bell className="size-5" />
               {pending > 0 && (
                 <Badge variant="accent" className="absolute -top-1 -right-1 size-4.5 p-0 justify-center text-[10px] rounded-full">

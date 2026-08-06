@@ -4,10 +4,16 @@ import { toast } from "sonner";
 import { OFFERS } from "@/data/offers";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
+import { Seo } from "@/components/common/seo";
 
 export default function OffersPage() {
   return (
     <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 py-12">
+      <Seo
+        title="Offers & Deals"
+        description="Save on your next stay across India with Raja Residency's current offers and promo codes."
+        path="/offers"
+      />
       <div className="max-w-xl">
         <Badge variant="soft" className="mb-3"><Tag className="size-3" /> Offers & deals</Badge>
         <h1 className="font-display text-3xl sm:text-4xl font-semibold">Save on your next stay</h1>

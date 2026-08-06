@@ -148,10 +148,10 @@ export default function PartnerOnboardingPage() {
           <CardHeader><CardTitle>Business information</CardTitle><CardDescription>Tell us who you are</CardDescription></CardHeader>
           <CardContent className="space-y-4">
             <div className="grid sm:grid-cols-2 gap-4">
-              <div className="space-y-1.5"><Label>Your full name</Label><Input value={form.ownerName} onChange={(e) => update("ownerName", e.target.value)} placeholder="e.g. Rohan Mehta" /></div>
-              <div className="space-y-1.5"><Label>Business name</Label><Input value={form.businessName} onChange={(e) => update("businessName", e.target.value)} placeholder="e.g. Mehta Hospitality Group" /></div>
-              <div className="space-y-1.5"><Label>Email address</Label><Input type="email" value={form.email} onChange={(e) => update("email", e.target.value)} placeholder="you@example.com" /></div>
-              <div className="space-y-1.5"><Label>Phone number</Label><Input value={form.phone} onChange={(e) => update("phone", e.target.value)} placeholder="+91 98765 43210" /></div>
+              <div className="space-y-1.5"><Label htmlFor="ownerName">Your full name</Label><Input id="ownerName" value={form.ownerName} onChange={(e) => update("ownerName", e.target.value)} placeholder="e.g. Rohan Mehta" /></div>
+              <div className="space-y-1.5"><Label htmlFor="businessName">Business name</Label><Input id="businessName" value={form.businessName} onChange={(e) => update("businessName", e.target.value)} placeholder="e.g. Mehta Hospitality Group" /></div>
+              <div className="space-y-1.5"><Label htmlFor="email">Email address</Label><Input id="email" type="email" value={form.email} onChange={(e) => update("email", e.target.value)} placeholder="you@example.com" /></div>
+              <div className="space-y-1.5"><Label htmlFor="phone">Phone number</Label><Input id="phone" value={form.phone} onChange={(e) => update("phone", e.target.value)} placeholder="+91 98765 43210" /></div>
             </div>
           </CardContent>
         </Card>
@@ -180,13 +180,13 @@ export default function PartnerOnboardingPage() {
                 ))}
               </div>
             </div>
-            <div className="space-y-1.5"><Label>Property name</Label><Input value={form.propertyName} onChange={(e) => update("propertyName", e.target.value)} placeholder="e.g. Sunset Bay Resort" /></div>
+            <div className="space-y-1.5"><Label htmlFor="propertyName">Property name</Label><Input id="propertyName" value={form.propertyName} onChange={(e) => update("propertyName", e.target.value)} placeholder="e.g. Sunset Bay Resort" /></div>
             <div className="grid sm:grid-cols-2 gap-4">
-              <div className="space-y-1.5"><Label>City</Label><Input value={form.city} onChange={(e) => update("city", e.target.value)} placeholder="e.g. Goa" /></div>
-              <div className="space-y-1.5"><Label>Number of rooms</Label><Input type="number" value={form.roomCount} onChange={(e) => update("roomCount", e.target.value)} placeholder="e.g. 12" /></div>
+              <div className="space-y-1.5"><Label htmlFor="city">City</Label><Input id="city" value={form.city} onChange={(e) => update("city", e.target.value)} placeholder="e.g. Goa" /></div>
+              <div className="space-y-1.5"><Label htmlFor="roomCount">Number of rooms</Label><Input id="roomCount" type="number" value={form.roomCount} onChange={(e) => update("roomCount", e.target.value)} placeholder="e.g. 12" /></div>
             </div>
-            <div className="space-y-1.5"><Label>Full address</Label><Input value={form.address} onChange={(e) => update("address", e.target.value)} placeholder="Street, landmark, pin code" /></div>
-            <div className="space-y-1.5"><Label>Description (optional)</Label><Textarea rows={3} value={form.description} onChange={(e) => update("description", e.target.value)} placeholder="What makes this property special?" /></div>
+            <div className="space-y-1.5"><Label htmlFor="address">Full address</Label><Input id="address" value={form.address} onChange={(e) => update("address", e.target.value)} placeholder="Street, landmark, pin code" /></div>
+            <div className="space-y-1.5"><Label htmlFor="description">Description (optional)</Label><Textarea id="description" rows={3} value={form.description} onChange={(e) => update("description", e.target.value)} placeholder="What makes this property special?" /></div>
           </CardContent>
         </Card>
       )}
@@ -196,13 +196,13 @@ export default function PartnerOnboardingPage() {
           <Card>
             <CardHeader><CardTitle className="flex items-center gap-2"><BankIcon className="size-4" /> Bank details</CardTitle><CardDescription>For receiving payouts — securely encrypted</CardDescription></CardHeader>
             <CardContent className="grid sm:grid-cols-2 gap-4">
-              <div className="space-y-1.5"><Label>Bank account number</Label><Input value={form.bankAccount} onChange={(e) => update("bankAccount", e.target.value)} placeholder="•••• •••• 4821" /></div>
-              <div className="space-y-1.5"><Label>IFSC code</Label><Input value={form.ifsc} onChange={(e) => update("ifsc", e.target.value)} placeholder="e.g. HDFC0001234" /></div>
+              <div className="space-y-1.5"><Label htmlFor="bankAccount">Bank account number</Label><Input id="bankAccount" value={form.bankAccount} onChange={(e) => update("bankAccount", e.target.value)} placeholder="•••• •••• 4821" /></div>
+              <div className="space-y-1.5"><Label htmlFor="ifsc">IFSC code</Label><Input id="ifsc" value={form.ifsc} onChange={(e) => update("ifsc", e.target.value)} placeholder="e.g. HDFC0001234" /></div>
             </CardContent>
           </Card>
           <Card>
             <CardHeader><CardTitle className="flex items-center gap-2"><FileText className="size-4" /> GST details</CardTitle></CardHeader>
-            <CardContent className="space-y-1.5"><Label>GSTIN</Label><Input value={form.gstin} onChange={(e) => update("gstin", e.target.value)} placeholder="27ABCDE1234F1Z5" /></CardContent>
+            <CardContent className="space-y-1.5"><Label htmlFor="gstin">GSTIN</Label><Input id="gstin" value={form.gstin} onChange={(e) => update("gstin", e.target.value)} placeholder="27ABCDE1234F1Z5" /></CardContent>
           </Card>
           <Card>
             <CardHeader><CardTitle className="flex items-center gap-2"><IdCard className="size-4" /> KYC & documents</CardTitle><CardDescription>Upload proof of identity and property ownership</CardDescription></CardHeader>

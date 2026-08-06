@@ -1,6 +1,6 @@
 import * as React from "react";
 import { useNavigate } from "react-router-dom";
-import { UserRound, Mail, Phone, Clock, FileText, Building2 } from "lucide-react";
+import { UserRound, Mail, Clock, FileText, Building2 } from "lucide-react";
 import { useBookingParams } from "@/lib/use-booking-params";
 import { computePricing, OrderSummary } from "@/components/booking/order-summary";
 import { BookingStepper } from "@/components/booking/stepper";

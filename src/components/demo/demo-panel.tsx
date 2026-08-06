@@ -124,7 +124,7 @@ export function DemoPanel() {
               <div className="text-sm font-semibold flex items-center gap-1.5"><Sparkles className="size-3.5 text-accent" /> Demo controls</div>
               <p className="text-xs text-muted-foreground mt-0.5">Prototype-only — never shown to real users</p>
             </div>
-            <Button variant="ghost" size="icon-sm" onClick={() => setOpen(false)}><X className="size-3.5" /></Button>
+            <Button variant="ghost" size="icon-sm" onClick={() => setOpen(false)} aria-label="Close demo controls"><X className="size-3.5" /></Button>
           </div>
 
           <div className="p-4 space-y-4 max-h-[65vh] overflow-y-auto">

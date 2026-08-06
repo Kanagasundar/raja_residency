@@ -62,7 +62,8 @@ export default function AdminPropertiesPage() {
   const toggleFeatured = (id: string, name: string) => {
     setFeatured((prev) => {
       const next = new Set(prev);
-      next.has(id) ? next.delete(id) : next.add(id);
+      if (next.has(id)) next.delete(id);
+      else next.add(id);
       toast.success(next.has(id) ? `${name} is now featured` : `${name} removed from featured`);
       return next;
     });

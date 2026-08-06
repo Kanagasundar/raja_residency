@@ -150,6 +150,7 @@ export function Header({ variant = "solid" }: { variant?: "solid" | "transparent
                 variant="ghost"
                 size="icon"
                 className={cn("lg:hidden", isTransparent && "text-white hover:bg-white/10 hover:text-white")}
+                aria-label="Open menu"
               >
                 <Menu className="size-5" />
               </Button>

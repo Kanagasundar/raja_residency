@@ -171,7 +171,7 @@ export default function PaymentPage() {
               <Tag className="size-4.5" /> Have a promo code?
             </h2>
             <div className="flex gap-2 max-w-sm">
-              <Input placeholder="Enter code" value={promoCode} onChange={(e) => setPromoCode(e.target.value)} />
+              <Input aria-label="Promo code" placeholder="Enter code" value={promoCode} onChange={(e) => setPromoCode(e.target.value)} />
               <Button variant="outline" onClick={applyPromo}>Apply</Button>
             </div>
           </div>

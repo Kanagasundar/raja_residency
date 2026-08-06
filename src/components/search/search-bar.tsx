@@ -32,6 +32,7 @@ export function SearchBar({ initial, variant = "hero", onSearch, className }: Se
   const navigate = useNavigate();
   const [state, setState] = React.useState<SearchState>({ ...DEFAULT_SEARCH, ...initial });
   const [openField, setOpenField] = React.useState<"dest" | "dates" | "guests" | null>(null);
+  // eslint-disable-next-line react-hooks/exhaustive-deps -- re-read localStorage each time a field opens/closes
   const recent = React.useMemo(() => getRecentSearches(), [openField]);
 
   const nights =
@@ -352,6 +353,7 @@ export function GuestStepper({
           className="rounded-full"
           disabled={value <= min}
           onClick={() => onChange(Math.max(min, value - 1))}
+          aria-label={`Decrease ${label}`}
         >
           <Minus className="size-3.5" />
         </Button>
@@ -362,6 +364,7 @@ export function GuestStepper({
           className="rounded-full"
           disabled={value >= max}
           onClick={() => onChange(Math.min(max, value + 1))}
+          aria-label={`Increase ${label}`}
         >
           <Plus className="size-3.5" />
         </Button>

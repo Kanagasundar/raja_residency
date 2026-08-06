@@ -1,6 +1,7 @@
 import { Link } from "react-router-dom";
 import { ArrowRight, IndianRupee, ShieldCheck, Headset, TrendingUp, Building2, Star } from "lucide-react";
 import { Button } from "@/components/ui/button";
+import { Seo } from "@/components/common/seo";
 import { Badge } from "@/components/ui/badge";
 import { thumbImage } from "@/data/images";
 import { getOwnerProperties } from "@/data/owner";
@@ -24,6 +25,11 @@ const totalProperties = getOwnerProperties().length + 15;
 export default function BecomeAPartnerPage() {
   return (
     <div>
+      <Seo
+        title="Become a Partner"
+        description="List your property on Raja Residency — zero setup fees, reach millions of travellers, and get dedicated partner support."
+        path="/become-a-partner"
+      />
       <div className="relative min-h-[520px] flex items-center">
         <div className="absolute inset-0 -z-10">
           <img src={thumbImage(9, 1920)} alt="" className="size-full object-cover" />

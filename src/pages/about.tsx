@@ -1,5 +1,6 @@
 import { Users, Building2, MapPin, Star } from "lucide-react";
 import { thumbImage } from "@/data/images";
+import { Seo } from "@/components/common/seo";
 
 const STATS = [
   { icon: Building2, value: "2,400+", label: "Properties onboarded" },
@@ -11,6 +12,11 @@ const STATS = [
 export default function AboutPage() {
   return (
     <div>
+      <Seo
+        title="About Us"
+        description="Raja Residency is built for the way India travels — 2,400+ verified properties across 180+ cities."
+        path="/about"
+      />
       <div className="relative h-80">
         <img src={thumbImage(17, 1600)} alt="" className="size-full object-cover" />
         <div className="absolute inset-0 bg-black/45 flex items-center">

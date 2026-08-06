@@ -1,0 +1,7 @@
+User-agent: *
+Allow: /
+Disallow: /owner
+Disallow: /employee
+Disallow: /admin
+
+Sitemap: https://www.rajaresidency.in/sitemap.xml

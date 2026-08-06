@@ -54,7 +54,7 @@ export function DateRangeCalendar({ checkIn, checkOut, onChange, months = 2 }: D
   return (
     <div>
       <div className="flex items-center justify-between px-1 mb-3">
-        <Button variant="ghost" size="icon-sm" onClick={() => setBaseMonth((m) => addMonths(m, -1))}>
+        <Button variant="ghost" size="icon-sm" onClick={() => setBaseMonth((m) => addMonths(m, -1))} aria-label="Previous month">
           <ChevronLeft className="size-4" />
         </Button>
         <div className="flex items-center gap-2 text-xs text-muted-foreground">
@@ -65,7 +65,7 @@ export function DateRangeCalendar({ checkIn, checkOut, onChange, months = 2 }: D
           )}
           {!checkIn && <span>Select your dates</span>}
         </div>
-        <Button variant="ghost" size="icon-sm" onClick={() => setBaseMonth((m) => addMonths(m, 1))}>
+        <Button variant="ghost" size="icon-sm" onClick={() => setBaseMonth((m) => addMonths(m, 1))} aria-label="Next month">
           <ChevronRight className="size-4" />
         </Button>
       </div>

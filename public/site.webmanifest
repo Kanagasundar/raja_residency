@@ -1,0 +1,17 @@
+{
+  "name": "Raja Residency — Premium Stays Across India",
+  "short_name": "Raja Residency",
+  "description": "Premium stays across India — hotels, resorts, villas, homestays and heritage properties, booked effortlessly.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#FBF9F5",
+  "theme_color": "#0F6E51",
+  "icons": [
+    {
+      "src": "/favicon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    }
+  ]
+}

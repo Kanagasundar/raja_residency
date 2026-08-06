@@ -19,7 +19,8 @@ import { RoomCard } from "@/components/property/room-card";
 import { ReviewCard, RatingBreakdownBars } from "@/components/property/review-card";
 import { BookingPanel } from "@/components/property/booking-panel";
 import { PropertyCard } from "@/components/property/property-card";
-import { RatingStars, RatingBadge } from "@/components/common/rating-stars";
+import { RatingStars } from "@/components/common/rating-stars";
+import { Seo } from "@/components/common/seo";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Separator } from "@/components/ui/separator";
@@ -80,6 +81,13 @@ export default function PropertyDetailPage() {
 
   return (
     <div className="pb-20">
+      <Seo
+        title={`${property.name}, ${property.city}`}
+        description={`Book ${property.name} in ${property.city} — ${property.starRating}-star ${property.type} from ${formatINR(property.basePrice)}/night. ${property.rating} rating from ${property.reviewCount} reviews.`}
+        path={`/property/${property.slug}`}
+        image={property.images[0]}
+        type="product"
+      />
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 pt-6">
         <Breadcrumb>
           <BreadcrumbList>
