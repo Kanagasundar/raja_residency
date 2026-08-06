@@ -2,6 +2,7 @@ import { BrowserRouter, Routes, Route, Navigate } from "react-router-dom";
 import { PublicLayout } from "@/components/layout/public-layout";
 import { OwnerLayout } from "@/components/layout/owner-layout";
 import { EmployeeLayout } from "@/components/layout/employee-layout";
+import { AdminLayout } from "@/components/layout/admin-layout";
 import { ScrollToTop } from "@/components/layout/scroll-to-top";
 
 import LandingPage from "@/pages/landing";
@@ -50,6 +51,22 @@ import EmployeeShiftPage from "@/pages/employee/shift";
 import EmployeeInventoryPage from "@/pages/employee/inventory";
 import EmployeeNotificationsPage from "@/pages/employee/notifications";
 import EmployeeProfilePage from "@/pages/employee/profile";
+
+import AdminDashboardPage from "@/pages/admin/dashboard";
+import AdminApprovalsPage from "@/pages/admin/approvals";
+import AdminPropertiesPage from "@/pages/admin/properties";
+import AdminOwnersPage from "@/pages/admin/owners";
+import AdminEmployeesPage from "@/pages/admin/employees";
+import AdminBookingsPage from "@/pages/admin/bookings";
+import AdminPaymentsPage from "@/pages/admin/payments";
+import AdminMarketplacePage from "@/pages/admin/marketplace";
+import AdminCmsPage from "@/pages/admin/cms";
+import AdminSeoPage from "@/pages/admin/seo";
+import AdminUsersPage from "@/pages/admin/users";
+import AdminSupportPage from "@/pages/admin/support";
+import AdminAnalyticsPage from "@/pages/admin/analytics";
+import AdminAuditLogsPage from "@/pages/admin/audit-logs";
+import AdminSettingsPage from "@/pages/admin/settings";
 
 function App() {
   return (
@@ -112,6 +129,25 @@ function App() {
           <Route path="inventory" element={<EmployeeInventoryPage />} />
           <Route path="notifications" element={<EmployeeNotificationsPage />} />
           <Route path="profile" element={<EmployeeProfilePage />} />
+        </Route>
+
+        <Route path="/admin" element={<AdminLayout />}>
+          <Route index element={<Navigate to="/admin/dashboard" replace />} />
+          <Route path="dashboard" element={<AdminDashboardPage />} />
+          <Route path="approvals" element={<AdminApprovalsPage />} />
+          <Route path="properties" element={<AdminPropertiesPage />} />
+          <Route path="owners" element={<AdminOwnersPage />} />
+          <Route path="employees" element={<AdminEmployeesPage />} />
+          <Route path="bookings" element={<AdminBookingsPage />} />
+          <Route path="payments" element={<AdminPaymentsPage />} />
+          <Route path="marketplace" element={<AdminMarketplacePage />} />
+          <Route path="cms" element={<AdminCmsPage />} />
+          <Route path="seo" element={<AdminSeoPage />} />
+          <Route path="users" element={<AdminUsersPage />} />
+          <Route path="support" element={<AdminSupportPage />} />
+          <Route path="analytics" element={<AdminAnalyticsPage />} />
+          <Route path="audit-logs" element={<AdminAuditLogsPage />} />
+          <Route path="settings" element={<AdminSettingsPage />} />
         </Route>
 
         <Route path="*" element={<NotFoundPage />} />

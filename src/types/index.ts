@@ -352,3 +352,109 @@ export interface EmployeeNotification {
   time: string;
   read: boolean;
 }
+
+// ---- Super Admin Portal ----
+
+export interface PlatformOwner {
+  id: string;
+  name: string;
+  businessName: string;
+  email: string;
+  phone: string;
+  avatarInitials: string;
+  city: string;
+  joinedOn: string;
+  status: "active" | "suspended" | "onboarding";
+  verified: boolean;
+  propertyCount: number;
+  totalRevenue: number;
+  commissionRate: number;
+  payoutAccount: string;
+}
+
+export interface PendingSubmission {
+  id: string;
+  propertyName: string;
+  type: PropertyType;
+  city: string;
+  ownerName: string;
+  ownerEmail: string;
+  submittedOn: string;
+  status: "pending" | "approved" | "rejected" | "changes-requested";
+  documentsSubmitted: string[];
+  notes?: string;
+}
+
+export interface ApprovalHistoryEntry {
+  id: string;
+  propertyName: string;
+  action: "approved" | "rejected" | "changes-requested";
+  reviewedBy: string;
+  reviewedOn: string;
+  reason?: string;
+}
+
+export interface Transaction {
+  id: string;
+  type: "booking-payment" | "refund" | "payout" | "commission";
+  reference: string;
+  party: string;
+  property?: string;
+  amount: number;
+  method: string;
+  status: "completed" | "pending" | "failed";
+  date: string;
+}
+
+export interface PayoutRecord {
+  id: string;
+  ownerName: string;
+  period: string;
+  grossRevenue: number;
+  commission: number;
+  netPayout: number;
+  status: "paid" | "processing" | "on-hold";
+  paidOn?: string;
+  bankAccount: string;
+}
+
+export interface CmsContentItem {
+  id: string;
+  title: string;
+  type: "Blog post" | "Travel guide" | "Banner" | "Hero slide" | "Page";
+  status: "published" | "draft" | "scheduled";
+  author: string;
+  updatedOn: string;
+}
+
+export interface SeoPageMeta {
+  id: string;
+  page: string;
+  path: string;
+  metaTitle: string;
+  metaDescription: string;
+  canonicalUrl: string;
+  ogImageSet: boolean;
+  indexable: boolean;
+}
+
+export interface AuditLogEntry {
+  id: string;
+  actor: string;
+  actorRole: "Admin" | "Owner" | "Employee" | "System";
+  action: string;
+  category: "login" | "property" | "booking" | "refund" | "user" | "settings";
+  target?: string;
+  time: string;
+  ipAddress?: string;
+}
+
+export interface PlatformUser {
+  id: string;
+  name: string;
+  email: string;
+  role: "Guest" | "Owner" | "Employee" | "Support Agent" | "Administrator";
+  status: "active" | "suspended" | "invited";
+  joinedOn: string;
+  lastActive: string;
+}
