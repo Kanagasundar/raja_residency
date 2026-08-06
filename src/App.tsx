@@ -4,6 +4,9 @@ import { OwnerLayout } from "@/components/layout/owner-layout";
 import { EmployeeLayout } from "@/components/layout/employee-layout";
 import { AdminLayout } from "@/components/layout/admin-layout";
 import { ScrollToTop } from "@/components/layout/scroll-to-top";
+import { DemoPanel } from "@/components/demo/demo-panel";
+import { CompareBar } from "@/components/marketplace/compare-bar";
+import { OfflineBanner } from "@/components/common/offline-banner";
 
 import LandingPage from "@/pages/landing";
 import SearchResultsPage from "@/pages/search-results";
@@ -21,6 +24,16 @@ import TermsPage from "@/pages/terms";
 import PrivacyPage from "@/pages/privacy";
 import NotFoundPage from "@/pages/not-found";
 import ServerErrorPage from "@/pages/server-error";
+import MaintenancePage from "@/pages/maintenance";
+
+import BecomeAPartnerPage from "@/pages/become-a-partner";
+import PartnerOnboardingPage from "@/pages/partner/onboarding";
+import CollectionsPage from "@/pages/collections";
+import ComparePage from "@/pages/compare";
+import RewardsPage from "@/pages/rewards";
+import ReferralsPage from "@/pages/referrals";
+import GiftCardsPage from "@/pages/gift-cards";
+import GuidesPage from "@/pages/guides";
 
 import GuestDetailsPage from "@/pages/booking/guest-details";
 import PaymentPage from "@/pages/booking/payment";
@@ -72,6 +85,7 @@ function App() {
   return (
     <BrowserRouter>
       <ScrollToTop />
+      <OfflineBanner />
       <Routes>
         <Route element={<PublicLayout />}>
           <Route path="/" element={<LandingPage />} />
@@ -95,7 +109,17 @@ function App() {
           <Route path="/terms" element={<TermsPage />} />
           <Route path="/privacy" element={<PrivacyPage />} />
 
+          <Route path="/become-a-partner" element={<BecomeAPartnerPage />} />
+          <Route path="/partner/onboarding" element={<PartnerOnboardingPage />} />
+          <Route path="/collections" element={<CollectionsPage />} />
+          <Route path="/compare" element={<ComparePage />} />
+          <Route path="/rewards" element={<RewardsPage />} />
+          <Route path="/referrals" element={<ReferralsPage />} />
+          <Route path="/gift-cards" element={<GiftCardsPage />} />
+          <Route path="/guides" element={<GuidesPage />} />
+
           <Route path="/500" element={<ServerErrorPage />} />
+          <Route path="/maintenance" element={<MaintenancePage />} />
           <Route path="/404" element={<NotFoundPage />} />
         </Route>
 
@@ -152,6 +176,8 @@ function App() {
 
         <Route path="*" element={<NotFoundPage />} />
       </Routes>
+      <CompareBar />
+      <DemoPanel />
     </BrowserRouter>
   );
 }

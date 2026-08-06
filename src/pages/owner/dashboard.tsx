@@ -25,8 +25,10 @@ import { Badge } from "@/components/ui/badge";
 import { Avatar, AvatarFallback } from "@/components/ui/avatar";
 import { EmptyState } from "@/components/common/empty-state";
 import { formatINR } from "@/lib/format";
-import { CURRENT_OWNER, REVENUE_TREND, WEEKLY_BOOKING_TREND, ACTIVITY_FEED, getOwnerProperties } from "@/data/owner";
+import { CURRENT_OWNER, REVENUE_TREND, WEEKLY_BOOKING_TREND, ACTIVITY_FEED, REVENUE_BY_PROPERTY } from "@/data/owner";
 import { getTodayArrivals, getTodayDepartures, getPendingBookings, getRefundRequests } from "@/data/owner-bookings";
+import { useOwnerScope, useScopedProperties } from "@/lib/owner-scope";
+import { LayoutGrid } from "lucide-react";
 
 const ACTIVITY_ICON = {
   booking: CalendarCheck,
@@ -38,11 +40,13 @@ const ACTIVITY_ICON = {
 };
 
 export default function OwnerDashboardPage() {
-  const properties = getOwnerProperties();
-  const arrivals = getTodayArrivals();
-  const departures = getTodayDepartures();
-  const pending = getPendingBookings();
-  const refunds = getRefundRequests();
+  const properties = useScopedProperties();
+  const { isPortfolioView } = useOwnerScope();
+  const propertyIds = new Set(properties.map((p) => p.id));
+  const arrivals = getTodayArrivals().filter((b) => propertyIds.has(b.propertyId));
+  const departures = getTodayDepartures().filter((b) => propertyIds.has(b.propertyId));
+  const pending = getPendingBookings().filter((b) => propertyIds.has(b.propertyId));
+  const refunds = getRefundRequests().filter((b) => propertyIds.has(b.propertyId));
   const latestMonth = REVENUE_TREND[REVENUE_TREND.length - 1];
   const prevMonth = REVENUE_TREND[REVENUE_TREND.length - 2];
   const revenueChange = Math.round(((latestMonth.revenue - prevMonth.revenue) / prevMonth.revenue) * 100);
@@ -50,11 +54,16 @@ export default function OwnerDashboardPage() {
   const bookingsChange = Math.round(((latestMonth.bookings - prevMonth.bookings) / prevMonth.bookings) * 100);
 
   const recentReviews = properties.flatMap((p) => p.reviews.slice(0, 1).map((r) => ({ ...r, propertyName: p.name })));
+  const crossPropertyData = REVENUE_BY_PROPERTY.map((r) => ({ property: r.name.split(" ")[0], bookings: Math.round(r.value / 1000) }));
 
   return (
     <OwnerPage
-      title={`Welcome back, ${CURRENT_OWNER.name.split(" ")[0]}`}
-      description={`${properties.length} properties · ${CURRENT_OWNER.businessName}`}
+      title={isPortfolioView ? `Welcome back, ${CURRENT_OWNER.name.split(" ")[0]}` : properties[0]?.name ?? "Property"}
+      description={
+        isPortfolioView
+          ? `Portfolio overview · ${properties.length} properties · ${CURRENT_OWNER.businessName}`
+          : `${properties[0]?.area}, ${properties[0]?.city} · single-property view`
+      }
       actions={
         <>
           <Button variant="outline" size="sm" asChild><Link to="/owner/pricing"><Tag className="size-3.5" /> Update pricing</Link></Button>
@@ -214,11 +223,25 @@ export default function OwnerDashboardPage() {
         </Card>
       </div>
 
+      {isPortfolioView && properties.length > 1 && (
+        <div className="mt-5">
+          <Card>
+            <CardHeader>
+              <CardTitle className="flex items-center gap-2"><LayoutGrid className="size-4 text-primary" /> Cross-property performance</CardTitle>
+              <CardDescription>Revenue this month, by property (₹ thousands) — use the property switcher above to drill into one</CardDescription>
+            </CardHeader>
+            <CardContent>
+              <BookingsBarChart data={crossPropertyData} dataKey="bookings" xKey="property" name="Revenue (₹k)" />
+            </CardContent>
+          </Card>
+        </div>
+      )}
+
       <div className="mt-5">
         <Card>
           <CardHeader>
-            <CardTitle className="flex items-center gap-2"><Building2 className="size-4" /> Your properties</CardTitle>
-            <CardDescription>Quick snapshot across your portfolio</CardDescription>
+            <CardTitle className="flex items-center gap-2"><Building2 className="size-4" /> {isPortfolioView ? "Your properties" : "Property details"}</CardTitle>
+            <CardDescription>{isPortfolioView ? "Quick snapshot across your portfolio" : "Switch back to \"All properties\" to see your full portfolio"}</CardDescription>
           </CardHeader>
           <CardContent className="grid sm:grid-cols-3 gap-4">
             {properties.map((p) => (

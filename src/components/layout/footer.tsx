@@ -40,8 +40,9 @@ const COLUMNS = [
     title: "Explore",
     links: [
       { label: "Search stays", to: "/search" },
+      { label: "Browse collections", to: "/collections" },
       { label: "Offers & deals", to: "/offers" },
-      { label: "Trending destinations", to: "/search" },
+      { label: "Travel guides", to: "/guides" },
       { label: "Blog", to: "/blog" },
     ],
   },
@@ -49,8 +50,10 @@ const COLUMNS = [
     title: "Company",
     links: [
       { label: "About Raja Residency", to: "/about" },
-      { label: "List your property", to: "/owner" },
-      { label: "Careers", to: "/about" },
+      { label: "List your property", to: "/become-a-partner" },
+      { label: "Raja Rewards", to: "/rewards" },
+      { label: "Refer a friend", to: "/referrals" },
+      { label: "Gift cards", to: "/gift-cards" },
       { label: "Contact us", to: "/contact" },
     ],
   },

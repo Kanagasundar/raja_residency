@@ -1,6 +1,6 @@
 import * as React from "react";
 import { toast } from "sonner";
-import { Plus, Mail, Phone, Search, ShieldCheck } from "lucide-react";
+import { Plus, Mail, Phone, Search, ShieldCheck, Users2 } from "lucide-react";
 import { OwnerPage } from "@/components/owner/owner-page";
 import { Card, CardContent, CardHeader, CardTitle, CardDescription } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
@@ -139,6 +139,18 @@ export default function OwnerStaffPage() {
               </div>
             </div>
           ))}
+        </CardContent>
+      </Card>
+
+      <Card className="mt-6 border-primary/20 bg-primary/5">
+        <CardContent className="px-6 py-8 text-center">
+          <Users2 className="size-7 text-primary mx-auto mb-3" />
+          <div className="font-medium text-sm">Shared staff across properties</div>
+          <p className="text-xs text-muted-foreground mt-1 max-w-md mx-auto">
+            Assign one team member (like your accountant or maintenance lead) across multiple
+            properties in your portfolio, with a single login and combined schedule — coming soon.
+          </p>
+          <Badge variant="soft" className="mt-3">In development</Badge>
         </CardContent>
       </Card>
     </OwnerPage>

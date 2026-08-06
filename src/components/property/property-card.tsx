@@ -1,12 +1,13 @@
 import * as React from "react";
 import { Link } from "react-router-dom";
-import { Heart, MapPin, Zap } from "lucide-react";
+import { Heart, MapPin, Zap, Scale } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { formatINR } from "@/lib/format";
 import type { Property } from "@/types";
 import { Badge } from "@/components/ui/badge";
 import { RatingBadge } from "@/components/common/rating-stars";
 import { useWishlist } from "@/lib/wishlist";
+import { useCompare } from "@/lib/compare";
 
 const TYPE_LABEL: Record<Property["type"], string> = {
   hotel: "Hotel",
@@ -24,13 +25,17 @@ export function PropertyCard({
   property,
   className,
   orientation = "vertical",
+  showCompare = false,
 }: {
   property: Property;
   className?: string;
   orientation?: "vertical" | "horizontal";
+  showCompare?: boolean;
 }) {
   const { isSaved, toggle } = useWishlist();
+  const { isComparing, toggle: toggleCompare } = useCompare();
   const saved = isSaved(property.id);
+  const comparing = isComparing(property.id);
   const [imgIndex, setImgIndex] = React.useState(0);
   const images = property.images.slice(0, 5);
 
@@ -69,16 +74,34 @@ export function PropertyCard({
               </Badge>
             )}
           </div>
-          <button
-            onClick={(e) => {
-              e.preventDefault();
-              toggle(property.id, property.name);
-            }}
-            aria-label="Save to wishlist"
-            className="flex items-center justify-center size-8 rounded-full bg-white/90 backdrop-blur-sm shadow-sm hover:scale-110 transition-transform"
-          >
-            <Heart className={cn("size-4", saved ? "fill-destructive text-destructive" : "text-foreground")} />
-          </button>
+          <div className="flex items-center gap-1.5">
+            {showCompare && (
+              <button
+                onClick={(e) => {
+                  e.preventDefault();
+                  toggleCompare(property.id, property.name);
+                }}
+                aria-label="Add to compare"
+                title="Add to compare"
+                className={cn(
+                  "flex items-center justify-center size-8 rounded-full backdrop-blur-sm shadow-sm hover:scale-110 transition-transform",
+                  comparing ? "bg-primary text-primary-foreground" : "bg-white/90 text-foreground"
+                )}
+              >
+                <Scale className="size-4" />
+              </button>
+            )}
+            <button
+              onClick={(e) => {
+                e.preventDefault();
+                toggle(property.id, property.name);
+              }}
+              aria-label="Save to wishlist"
+              className="flex items-center justify-center size-8 rounded-full bg-white/90 backdrop-blur-sm shadow-sm hover:scale-110 transition-transform"
+            >
+              <Heart className={cn("size-4", saved ? "fill-destructive text-destructive" : "text-foreground")} />
+            </button>
+          </div>
         </div>
         {images.length > 1 && (
           <div className="absolute bottom-2.5 inset-x-0 flex items-center justify-center gap-1">

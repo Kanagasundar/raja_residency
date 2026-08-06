@@ -187,7 +187,7 @@ export default function SearchResultsPage() {
               <>
                 <div className="grid sm:grid-cols-2 gap-5">
                   {pageResults.map((p) => (
-                    <PropertyCard key={p.id} property={p} />
+                    <PropertyCard key={p.id} property={p} showCompare />
                   ))}
                 </div>
 

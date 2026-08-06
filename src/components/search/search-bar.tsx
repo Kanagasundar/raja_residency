@@ -1,7 +1,7 @@
 import * as React from "react";
 import { useNavigate } from "react-router-dom";
 import { format, differenceInCalendarDays } from "date-fns";
-import { MapPin, Search, Users, Minus, Plus, Clock, TrendingUp, SlidersHorizontal } from "lucide-react";
+import { MapPin, Search, Users, Minus, Plus, Clock, TrendingUp, SlidersHorizontal, Flame, Sparkles } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { Button } from "@/components/ui/button";
 import { Popover, PopoverContent, PopoverTrigger } from "@/components/ui/popover";
@@ -17,6 +17,9 @@ import {
 import { DateRangeCalendar } from "./date-range-calendar";
 import { CITIES } from "@/data/cities";
 import { DEFAULT_SEARCH, getRecentSearches, pushRecentSearch, searchStateToParams, type SearchState } from "@/lib/search-params";
+
+const POPULAR_CITIES = [...CITIES].sort((a, b) => b.propertyCount - a.propertyCount).slice(0, 5);
+const SMART_SUGGESTION = "Based on the season, hill stations like Munnar and Coorg are trending cooler and greener right now.";
 
 interface SearchBarProps {
   initial?: Partial<SearchState>;
@@ -102,6 +105,20 @@ export function SearchBar({ initial, variant = "hero", onSearch, className }: Se
                   </button>
                 ))}
               </div>
+              <div className="mt-3">
+                <div className="text-xs font-semibold text-muted-foreground mb-1.5 flex items-center gap-1.5"><Flame className="size-3.5" /> Popular</div>
+                <div className="flex flex-wrap gap-1.5">
+                  {POPULAR_CITIES.map((c) => (
+                    <button
+                      key={c.id}
+                      className="rounded-full border border-border px-3 py-1.5 text-xs font-medium hover:bg-secondary/60"
+                      onClick={() => setState((s) => ({ ...s, destination: `${c.name}, ${c.state}` }))}
+                    >
+                      {c.name}
+                    </button>
+                  ))}
+                </div>
+              </div>
             </div>
 
             <Separator />
@@ -175,6 +192,35 @@ export function SearchBar({ initial, variant = "hero", onSearch, className }: Se
               <Separator className="my-2" />
             </div>
           )}
+
+          <div className="mb-3">
+            <div className="text-xs font-semibold text-muted-foreground px-2 mb-1.5 flex items-center gap-1.5">
+              <Flame className="size-3.5" /> Popular searches
+            </div>
+            <div className="flex flex-wrap gap-1.5 px-2">
+              {POPULAR_CITIES.map((c) => (
+                <button
+                  key={c.id}
+                  className="rounded-full border border-border px-3 py-1.5 text-xs font-medium hover:bg-secondary/60 hover:border-primary/30 transition-colors"
+                  onClick={() => {
+                    setState((s) => ({ ...s, destination: `${c.name}, ${c.state}` }));
+                    setOpenField("dates");
+                  }}
+                >
+                  {c.name}
+                </button>
+              ))}
+            </div>
+          </div>
+
+          <div className="rounded-xl bg-primary/5 border border-primary/10 px-2.5 py-2 mb-3 flex items-start gap-2">
+            <Sparkles className="size-3.5 text-primary shrink-0 mt-0.5" />
+            <p className="text-xs text-muted-foreground leading-relaxed">
+              <span className="font-medium text-foreground">Smart suggestion — </span>
+              {SMART_SUGGESTION}
+            </p>
+          </div>
+
           <div className="text-xs font-semibold text-muted-foreground px-2 mb-1.5 flex items-center gap-1.5">
             <TrendingUp className="size-3.5" /> Trending destinations
           </div>

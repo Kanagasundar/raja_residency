@@ -263,7 +263,7 @@ export default function LandingPage() {
               dashboard, zero setup fees and dedicated onboarding support.
             </p>
             <Button className="mt-6" asChild>
-              <Link to="/owner">Get started as a host <ArrowRight className="size-4" /></Link>
+              <Link to="/become-a-partner">Get started as a host <ArrowRight className="size-4" /></Link>
             </Button>
           </div>
           <div className="grid grid-cols-2 gap-3">

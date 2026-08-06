@@ -61,7 +61,7 @@ export function RevenueAreaChart({ data, formatter }: { data: any[]; formatter?:
   );
 }
 
-export function BookingsBarChart({ data, dataKey = "bookings", xKey = "day" }: { data: any[]; dataKey?: string; xKey?: string }) {
+export function BookingsBarChart({ data, dataKey = "bookings", xKey = "day", name = "Bookings" }: { data: any[]; dataKey?: string; xKey?: string; name?: string }) {
   return (
     <ResponsiveContainer width="100%" height={240}>
       <BarChart data={data} margin={{ top: 10, right: 10, left: 0, bottom: 0 }}>
@@ -69,7 +69,7 @@ export function BookingsBarChart({ data, dataKey = "bookings", xKey = "day" }: {
         <XAxis dataKey={xKey} tick={{ fontSize: 12, fill: COLORS.muted }} axisLine={false} tickLine={false} />
         <YAxis tick={{ fontSize: 12, fill: COLORS.muted }} axisLine={false} tickLine={false} width={32} />
         <Tooltip content={<ChartTooltip />} cursor={{ fill: "rgba(15,110,81,0.06)" }} />
-        <Bar dataKey={dataKey} name="Bookings" fill={COLORS.primary} radius={[6, 6, 0, 0]} maxBarSize={36} />
+        <Bar dataKey={dataKey} name={name} fill={COLORS.primary} radius={[6, 6, 0, 0]} maxBarSize={36} />
       </BarChart>
     </ResponsiveContainer>
   );

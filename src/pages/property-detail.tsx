@@ -38,6 +38,7 @@ import {
   BreadcrumbSeparator,
 } from "@/components/ui/breadcrumb";
 import { useWishlist } from "@/lib/wishlist";
+import { useRecentlyViewed } from "@/lib/recently-viewed";
 import { formatINR } from "@/lib/format";
 import { toast } from "sonner";
 
@@ -55,8 +56,14 @@ export default function PropertyDetailPage() {
   const { slug } = useParams();
   const property = slug ? getPropertyBySlug(slug) : undefined;
   const { isSaved, toggle } = useWishlist();
+  const { record } = useRecentlyViewed();
   const [selectedRoom, setSelectedRoom] = React.useState<RoomType | null>(null);
   const [activeSection, setActiveSection] = React.useState("overview");
+
+  React.useEffect(() => {
+    if (property) record(property.id);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [property?.id]);
 
   if (!property) return <Navigate to="/404" replace />;
 

@@ -19,6 +19,7 @@ import { cn } from "@/lib/utils";
 
 const NAV_LINKS = [
   { label: "Explore stays", to: "/search" },
+  { label: "Collections", to: "/collections" },
   { label: "Offers", to: "/offers" },
   { label: "Trips", to: "/trips" },
 ];
@@ -71,7 +72,7 @@ export function Header({ variant = "solid" }: { variant?: "solid" | "transparent
             variant="ghost"
             size="sm"
             className={cn("hidden md:inline-flex gap-1.5", isTransparent && "text-white hover:bg-white/10 hover:text-white")}
-            onClick={() => navigate("/owner")}
+            onClick={() => navigate("/become-a-partner")}
           >
             <Building2 className="size-4" />
             List your property
@@ -163,7 +164,7 @@ export function Header({ variant = "solid" }: { variant?: "solid" | "transparent
                     {link.label}
                   </Link>
                 ))}
-                <Link to="/owner" className="px-3 py-3 rounded-xl text-base font-medium hover:bg-secondary/60">
+                <Link to="/become-a-partner" className="px-3 py-3 rounded-xl text-base font-medium hover:bg-secondary/60">
                   List your property
                 </Link>
               </nav>
