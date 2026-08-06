@@ -69,15 +69,15 @@ export default function LandingPage() {
 
   return (
     <div>
-      {/* Hero */}
-      <section className="relative min-h-[640px] flex items-end sm:items-center pb-28 sm:pb-0">
+      {/* Hero — pulled up beneath the sticky transparent header so the header truly overlays the image */}
+      <section className="relative -mt-18 min-h-[640px] flex items-end sm:items-center pb-28 sm:pb-0">
         <div className="absolute inset-0">
           <img
             src={thumbImage(0, 1920)}
             alt="Premium resort at dusk"
             className="size-full object-cover"
           />
-          <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/35 to-black/20" />
+          <div className="absolute inset-0 bg-gradient-to-b from-black/60 via-black/15 to-black/75" />
         </div>
 
         <div className="relative mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 w-full pt-32 sm:pt-0">

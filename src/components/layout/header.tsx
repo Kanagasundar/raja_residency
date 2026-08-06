@@ -30,8 +30,9 @@ export function Header({ variant = "solid" }: { variant?: "solid" | "transparent
 
   React.useEffect(() => {
     if (variant !== "transparent") return;
-    const onScroll = () => setScrolled(window.scrollY > 40);
-    window.addEventListener("scroll", onScroll);
+    const onScroll = () => setScrolled(window.scrollY > 48);
+    onScroll();
+    window.addEventListener("scroll", onScroll, { passive: true });
     return () => window.removeEventListener("scroll", onScroll);
   }, [variant]);
 
@@ -40,8 +41,10 @@ export function Header({ variant = "solid" }: { variant?: "solid" | "transparent
   return (
     <header
       className={cn(
-        "sticky top-0 z-40 w-full transition-colors duration-300",
-        isTransparent ? "bg-transparent" : "bg-background/95 backdrop-blur-md border-b border-border"
+        "sticky top-0 z-40 w-full transition-all duration-300 ease-out",
+        isTransparent
+          ? "bg-transparent"
+          : "bg-background/95 backdrop-blur-md shadow-soft border-b border-border/70"
       )}
     >
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 h-18 flex items-center justify-between gap-4">
@@ -53,7 +56,7 @@ export function Header({ variant = "solid" }: { variant?: "solid" | "transparent
                 key={link.to}
                 to={link.to}
                 className={cn(
-                  "px-3.5 py-2 rounded-full text-sm font-medium transition-colors",
+                  "px-3.5 py-2 rounded-full text-sm font-medium transition-colors duration-300 ease-out",
                   isTransparent ? "text-white/90 hover:bg-white/10" : "text-foreground/80 hover:bg-secondary/60 hover:text-foreground"
                 )}
               >
@@ -97,7 +100,7 @@ export function Header({ variant = "solid" }: { variant?: "solid" | "transparent
             <DropdownMenuTrigger asChild>
               <button
                 className={cn(
-                  "flex items-center gap-2 rounded-full border pl-1.5 pr-3 py-1.5 transition-colors",
+                  "flex items-center gap-2 rounded-full border pl-1.5 pr-3 py-1.5 transition-colors duration-300 ease-out",
                   isTransparent
                     ? "border-white/30 text-white hover:bg-white/10"
                     : "border-border hover:bg-secondary/60"
