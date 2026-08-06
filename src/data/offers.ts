@@ -1,0 +1,50 @@
+import type { Offer } from "@/types";
+import { thumbImage } from "./images";
+
+export const OFFERS: Offer[] = [
+  {
+    id: "offer-1",
+    code: "FIRSTSTAY",
+    title: "15% off your first booking",
+    description: "New to Raja Residency? Get 15% off your first stay on any property, any city.",
+    discountPercent: 15,
+    maxDiscount: 2000,
+    minBooking: 3000,
+    validTill: "2026-12-31",
+    image: thumbImage(4, 600),
+  },
+  {
+    id: "offer-2",
+    code: "MONSOON20",
+    title: "Monsoon getaway sale — 20% off",
+    description: "Escape to the hills or the coast this monsoon with 20% off select resorts and homestays.",
+    discountPercent: 20,
+    maxDiscount: 3500,
+    minBooking: 5000,
+    validTill: "2026-09-30",
+    image: thumbImage(11, 600),
+  },
+  {
+    id: "offer-3",
+    code: "HDFCSTAYS",
+    title: "10% instant discount with HDFC Bank cards",
+    description: "Book with any HDFC Bank credit or debit card and get an instant 10% discount.",
+    discountPercent: 10,
+    maxDiscount: 1500,
+    minBooking: 2000,
+    validTill: "2026-12-31",
+    image: thumbImage(24, 600),
+    bankPartner: "HDFC Bank",
+  },
+  {
+    id: "offer-4",
+    code: "WEEKENDVIBES",
+    title: "Weekend escapes, up to 25% off",
+    description: "Book a Friday-to-Sunday stay and save up to 25% at participating resorts and villas.",
+    discountPercent: 25,
+    maxDiscount: 4000,
+    minBooking: 6000,
+    validTill: "2026-10-31",
+    image: thumbImage(33, 600),
+  },
+];
